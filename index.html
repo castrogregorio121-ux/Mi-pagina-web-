@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende Inglés</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+   <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* Encabezado */
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon {
+            font-size: 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #1f2937;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .emoji {
+            background: #fef3c7;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        /* Barra de navegación */
+        .nav-bar {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            background: #f3f4f6;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-button:hover {
+            background: #e5e7eb;
+        }
+
+        .nav-button.active {
+            background: #3b82f6;
+            color: white;
+        }
+        /* Contenido principal */
+        .main-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 3px solid #86efac;
+        }
+
+        .welcome {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #1f2937;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-blue {
+            background: #dbeafe;
+        }
+
+        .card-purple {
+            background: #f3e8ff;
+        }
+
+        .card-yellow {
+            background: #fef3c7;
+        }
+
+        .card-pink {
+            background: #fce7f3;
+        }
+
+        .card-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #1f2937;
+        }
+
+        .card p {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Ocultar secciones */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Lista de palabras */
+        .word-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .word-item {
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #bfdbfe;
+        }
+
+        .word-item .emoji {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .word-item .english {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e40af;
+        }
+
+        .word-item .spanish {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        /* Flashcards */
+        .flashcards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .flashcard {
+            height: 300px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front,
+        .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .flashcard-word {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .flashcard-hint {
+            font-size: 14px;
+            opacity: 0.9;
+            text-align: center;
+        }
+
+        /*bloque de animales*/
+        .animals-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+.animal-box {
+    background: rgba(145, 162, 238, 0.999);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.animal-emoji {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.animal-word {
+    font-size: 28px;
+    font-weight: bold;
+    color: #111827;
+}
+
+.animal-translation {
+    font-size: 18px;
+    color: #6b7280;
+    margin-top: 5px;
+}
+.animal-box.animate__animated {
+    --animate-duration: 0.8s;
+}
+.animal-box:hover {
+    animation-name: animate__rubberBand;
+}
+
+/* Familia */
+.family-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.family-box {
+    background: #fde68a; 
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.family-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.family-emoji {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.family-word {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1f2937;
+}
+
+.family-translation {
+    font-size: 18px;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+.audio-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 12px;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.audio-btn:hover {
+    background: #2563eb;
+    transform: scale(1.05);
+}
+
+.audio-btn:active {
+    transform: scale(0.95);
+}
+
+.audio-btn.playing {
+    background: #f59e0b;
+}
+
+/*verbos*/
+.seccion-verbos {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.seccion-verbos h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.grid-verbos{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 30px;
+}
+
+.tarjeta {
+  background: #118eab;
+  border-radius: 15px;
+  padding: 18px 10px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.tarjeta:hover {
+  transform: scale(1.05);
+}
+
+
+.icon {
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+
+.word-en {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.word-es {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* HISTORIAS */
+.historias-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.historia-box {
+    background: #fef3c7;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: transform .3s;
+}
+
+.historia-box:hover {
+    transform: translateY(-5px);
+}
+
+.historia-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #92400e;
+    margin-bottom: 10px;
+}
+
+.historia-text {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+.historia-text-es {
+    font-size: 16px;
+    color: #1f2937;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    background: #fffefa;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.historia-illustration {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.historia-illustration img {
+    max-width: 280px;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.historia-controls {
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin:12px 0;
+}
+.historia-controls button{
+    padding:10px 14px;
+    font-size:18px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    background:#3b82f6;
+    color:white;
+}
+.historia-controls button.secondary {
+    background:#10b981
+}
+.historia-controls button.ghost {
+    background:#f3f4f6;
+    color:#111
+}
+.historia-text .read-sentence { 
+    display:inline-block;
+    padding:2px 4px;
+    border-radius:6px
+}
+.read-sentence.highlight {
+    background:#fde68a
+}
+.historia-box {
+    max-width:720px;
+    margin:0 auto
+}
+.historia-navigation {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:8px
+}
+.historia-navigation button {
+    padding:8px 12px;
+    border-radius:8px;
+    border:none;
+    background:#efefef;
+    cursor:pointer
+}
+
+.vocabulario {
+    background: #fde68a;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.reflexion {
+    font-style: italic;
+    color: #78350f;
+}
+
+
+               /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .nav-bar {
+                flex-direction: column;
+            }
+
+            .nav-button {
+                width: 100%;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flashcards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .flashcard {
+                height: 250px;
+            }
+        }
+
+        /* juegos memory match */
+        .game-container {
+            max-width: 600px;
+            margin: 0 auto 40px auto; 
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            user-select: none;
+        }
+
+        .memory-card.flipped {
+            background: #e0f7fa;
+        }
+
+        .memory-card.matched {
+            background: #c8e6c9;
+            cursor: default;
+        }
+
+        .reset-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .reset-btn:hover {
+            background: #45a049;
+        }
+
+        #memory-status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Juegos de colores */
+        #color-quiz {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .objects-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .colors-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .reset-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .reset-in-colors {
+            width: 100%;
+            margin-top: 10px;
+            background: #4caf50;
+            color: white;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .reset-in-colors:hover {
+            background: #45a049;
+            border-color: #45a049;
+        }
+
+        .object {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px 10px;
+            min-width: 100px;
+            text-align: center;
+            font-size: 16px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .object::before {
+            content: attr(data-emoji);
+            font-size: 50px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .object.correct {
+            background: #c8e6c9;
+            border-color: #4caf50;
+        }
+
+        .object.incorrect {
+            background: #ffcdd2;
+            border-color: #f44336;
+        }
+
+        .color-option {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            cursor: grab;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .color-option:hover {
+            background: #f0f0f0;
+        }
+
+        .color-option.dragging {
+            opacity: 0.5;
+        }
+
+        .quiz-controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        #quiz-status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+    </head>
+<body>
+    <div class="container">
+        <!-- Encabezado -->
+        <div class="header">
+            <div class="header-left">
+                <div class="icon">📚</div>
+                <div>
+                    <h1>Aprende Inglés</h1>
+                    <p>¡Vamos a aprender juntos!</p>
+                </div>
+            </div>
+             <div class="emoji">😊</div>
+        </div>
+        <!-- Barra de navegación -->
+        <div class="nav-bar">
+            <button class="nav-button active" onclick="showSection(event, 'inicio')">🏠 Inicio</button>
+            <button class="nav-button " onclick="showSection(event, 'palabras')"> 📖 Palabras</button>
+            <button class="nav-button" onclick="showSection(event, 'historias')">📚 Historias</button>
+            <button class="nav-button" onclick="showSection(event, 'juegos')">🎮 Juegos</button>
+        </div>
+
+        <!-- Contenido principal -->
+
+            <!-- SECCIÓN INICIO -->
+            <div id="inicio" class="section active">
+                 <div class="main-content" style="margin-bottom: 40px;">
+                <h2 class="welcome">👋 ¡Bienvenido!</h2>
+                <div class="cards-grid">
+                    <div class="card card-blue">
+                        <div class="card-icon">📖  </div>
+                        <h2>Aprende Palabras</h2>
+                        <p>Ve a "Palabras" para aprender nuevas palabras en inglés </p>
+                    </div>
+
+                    <div class="card card-purple">
+                        <div class="card-icon">🎮</div>
+                        <h2>Juega y Practica</h2>
+                        <p>Ve a "Juegos" para practicar lo que aprendiste de forma divertida</p>
+                    </div>
+
+                    <div class="card card-yellow">
+                        <div class="card-icon">📚</div>
+                        <h2>Lee Historias</h2>
+                        <p>Ve a "Historias" para leer frases útiles para el día a día</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <!--PALABRAS -->
+            <div id="palabras" class="section">
+                <div class="main-content" style="margin-bottom: 40px;">
+                <h2 class="welcome"> 🎨  ¡Aprende los colores en inglés de una manera mas sencilla!</h2>
+                 <p style="margin-bottom: 20px; color: #212123;">Learn colors in English in an easier way!</p>
+                <p style="margin-bottom: 20px; color: #6b7280;">Haz clic en cada tarjeta para voltearla y ver la traducción</p>
+               
+                <div class="flashcards-container">
+
+    <!-- Flashcard 1 -->
+    <div class="flashcard" onclick="flipCard(this)">
+        <div class="flashcard-inner">
+            <div class="flashcard-front">
+                <div class="flashcard-emoji">🔴</div>
+                <div class="flashcard-word">Red</div>
+                <div class="flashcard-hint">Click para ver traducción</div>
+            </div>
+            <div class="flashcard-back">
+                <div class="flashcard-emoji">🔴</div>
+                <div class="flashcard-word">Rojo</div>
+                <div class="flashcard-hint">Click para volver</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard 2 -->
+    <div class="flashcard" onclick="flipCard(this)">
+        <div class="flashcard-inner">
+            <div class="flashcard-front">
+                <div class="flashcard-emoji">🔵</div>
+                <div class="flashcard-word">Blue</div>
+                <div class="flashcard-hint">Click para ver traducción</div>
+            </div>
+            <div class="flashcard-back">
+                <div class="flashcard-emoji">🔵</div>
+                <div class="flashcard-word">Azul</div>
+                <div class="flashcard-hint">Click para volver</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard 3 -->
+    <div class="flashcard" onclick="flipCard(this)">
+        <div class="flashcard-inner">
+            <div class="flashcard-front">
+                <div class="flashcard-emoji">🟡</div>
+                <div class="flashcard-word">Yellow</div>
+                <div class="flashcard-hint">Click para ver traducción</div>
+            </div>
+            <div class="flashcard-back">
+                <div class="flashcard-emoji">🟡</div>
+                <div class="flashcard-word">Amarillo</div>
+                <div class="flashcard-hint">Click para volver</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard 4 -->
+    <div class="flashcard" onclick="flipCard(this)">
+        <div class="flashcard-inner">
+            <div class="flashcard-front">
+                <div class="flashcard-emoji">🟠</div>
+                <div class="flashcard-word">Orange</div>
+                <div class="flashcard-hint">Click para ver traducción</div>
+            </div>
+            <div class="flashcard-back">
+                <div class="flashcard-emoji">🟠</div>
+                <div class="flashcard-word">Anaranjado</div>
+                <div class="flashcard-hint">Click para volver</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard 5 -->
+    <div class="flashcard" onclick="flipCard(this)">
+        <div class="flashcard-inner">
+            <div class="flashcard-front">
+                <div class="flashcard-emoji">🟢</div>
+                <div class="flashcard-word">Green</div>
+                <div class="flashcard-hint">Click para ver traducción</div>
+            </div>
+            <div class="flashcard-back">
+                <div class="flashcard-emoji">🟢</div>
+                <div class="flashcard-word">Verde</div>
+                <div class="flashcard-hint">Click para volver</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard 6 -->
+    <div class="flashcard" onclick="flipCard(this)">
+        <div class="flashcard-inner">
+            <div class="flashcard-front">
+                <div class="flashcard-emoji">⚫</div>
+                <div class="flashcard-word">Black</div>
+                <div class="flashcard-hint">Click para ver traducción</div>
+            </div>
+            <div class="flashcard-back">
+                <div class="flashcard-emoji">⚫</div>
+                <div class="flashcard-word">Negro</div>
+                <div class="flashcard-hint">Click para volver</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard 7 -->
+    <div class="flashcard" onclick="flipCard(this)">
+        <div class="flashcard-inner">
+            <div class="flashcard-front">
+                <div class="flashcard-emoji">⚪</div>
+                <div class="flashcard-word">White</div>
+                <div class="flashcard-hint">Click para ver traducción</div>
+            </div>
+            <div class="flashcard-back">
+                <div class="flashcard-emoji">⚪</div>
+                <div class="flashcard-word">Blanco</div>
+                <div class="flashcard-hint">Click para volver</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard 8 -->
+    <div class="flashcard" onclick="flipCard(this)">
+        <div class="flashcard-inner">
+            <div class="flashcard-front">
+                <div class="flashcard-emoji">🟣</div>
+                <div class="flashcard-word">Purple</div>
+                <div class="flashcard-hint">Click para ver traducción</div>
+            </div>
+            <div class="flashcard-back">
+                <div class="flashcard-emoji">🟣</div>
+                <div class="flashcard-word">Morado</div>
+                <div class="flashcard-hint">Click para volver</div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+
+    <!--bloque de animales-->
+      <div class="main-content" style="margin-bottom: 40px;">
+    <h2 class="welcome">🐾 ¡Aprende los animales en inglés!</h2>
+    <p style="margin-bottom: 20px; color: #6b7280;">Learn the animals in english!</p>
+
+<div class="animals-container">
+    <div class="animal-box">
+        <div class="animal-emoji">🐶</div>
+        <div class="animal-word">Dog</div>
+        <div class="animal-translation">Perro</div>
+    </div>
+
+    <div class="animal-box">
+        <div class="animal-emoji">🐱</div>
+        <div class="animal-word">Cat</div>
+        <div class="animal-translation">Gato</div>
+    </div>
+
+    <div class="animal-box">
+        <div class="animal-emoji">🐰</div>
+        <div class="animal-word">Rabbit</div>
+        <div class="animal-translation">Conejo</div>
+    </div>
+
+    <div class="animal-box">
+        <div class="animal-emoji">🐮</div>
+        <div class="animal-word">Cow</div>
+        <div class="animal-translation">Vaca</div>
+    </div>
+
+    <div class="animal-box">
+        <div class="animal-emoji">🐵</div>
+        <div class="animal-word">Monkey</div>
+        <div class="animal-translation">Mono</div>
+    </div>
+
+    <div class="animal-box">
+        <div class="animal-emoji">🐟</div>
+        <div class="animal-word">Fish</div>
+        <div class="animal-translation">Pez</div>
+    </div>
+
+    <div class="animal-box">
+        <div class="animal-emoji">🐦</div>
+        <div class="animal-word">Bird</div>
+        <div class="animal-translation">Pájaro</div>
+    </div>
+
+    <div class="animal-box">
+        <div class="animal-emoji">🦁</div>
+        <div class="animal-word">Lion</div>
+        <div class="animal-translation">Leon</div>
+    </div>
+
+    <div class="animal-box">
+        <div class="animal-emoji">🐘</div>
+        <div class="animal-word">Elephant</div>
+        <div class="animal-translation">Elefante</div>
+    </div>
+
+     <div class="animal-box">
+        <div class="animal-emoji">🐢</div>
+        <div class="animal-word">Turtle</div>
+        <div class="animal-translation">Tortuga</div>
+    </div>
+
+</div>
+</div>
+
+<!--MIEMBROS DE LA FAMILIA-->
+<div class="main-content" style="margin-top: 40px;">
+    <h2 class="welcome">👨‍👩‍👧‍👦 Miembros de la Familia</h2>
+    <p style="margin-bottom: 20px; color: #6b7280;">Aprende los nombres de los miembros de la familia en inglés.</p>
+
+    <div class="family-container">
+
+        <div class="family-box">
+            <div class="family-emoji">👨</div>
+            <div class="family-word">Father</div>
+            <div class="family-translation">Padre</div>
+            <button class="audio-btn" onclick="playAudio('Father')">🔊 Pronunciar</button>
+        </div>
+
+        <div class="family-box">
+            <div class="family-emoji">👩</div>
+            <div class="family-word">Mother</div>
+            <div class="family-translation">Madre</div>
+            <button class="audio-btn" onclick="playAudio('Mother')">🔊 Pronunciar</button>
+        </div>
+
+        <div class="family-box">
+            <div class="family-emoji">🧒</div>
+            <div class="family-word">Child</div>
+            <div class="family-translation">Niño/Niña</div>
+            <button class="audio-btn" onclick="playAudio('Child')">🔊 Pronunciar</button>
+        </div>
+
+        <div class="family-box">
+            <div class="family-emoji">👦</div>
+            <div class="family-word">Son</div>
+            <div class="family-translation">Hijo</div>
+            <button class="audio-btn" onclick="playAudio('Son')">🔊 Pronunciar</button>
+        </div>
+
+        <div class="family-box">
+            <div class="family-emoji">👧</div>
+            <div class="family-word">Daughter</div>
+            <div class="family-translation">Hija</div>
+            <button class="audio-btn" onclick="playAudio('Daughter')">🔊 Pronunciar</button>
+        </div>
+
+        <div class="family-box">
+            <div class="family-emoji">👴</div>
+            <div class="family-word">Grandfather</div>
+            <div class="family-translation">Abuelo</div>
+            <button class="audio-btn" onclick="playAudio('Grandfather')">🔊 Pronunciar</button>
+        </div>
+
+        <div class="family-box">
+            <div class="family-emoji">👵</div>
+            <div class="family-word">Grandmother</div>
+            <div class="family-translation">Abuela</div>
+            <button class="audio-btn" onclick="playAudio('Grandmother')">🔊 Pronunciar</button>
+        </div>
+
+    </div>
+</div>
+
+<!--VERBOS-->
+<div class="main-content" style="margin-top: 40px;">
+    <h2 class="welcome">🔠 Vocabulario simple</h2>
+    <p style="margin-bottom: 20px; color: #6b7280;">Aprende palabras de uso cotidiano en inglés.</p>
+
+    <section class="seccion-verbos">
+        <div class="grid-verbos">
+
+            <div class="tarjeta">
+                <div class="icon">☀️</div>
+                <div class="word-en">Sun</div>
+                <div class="word-es">Sol</div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icon">🌧️</div>
+                <div class="word-en">Rain</div>
+                <div class="word-es">Lluvia</div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icon">🏃</div>
+                <div class="word-en">Run</div>
+                <div class="word-es">Correr</div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icon">🦘</div>
+                <div class="word-en">Jump</div>
+                <div class="word-es">Saltar</div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icon">🍽️</div>
+                <div class="word-en">Eat</div>
+                <div class="word-es">Comer</div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icon">🥤</div>
+                <div class="word-en">Drink</div>
+                <div class="word-es">Beber</div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icon">💤</div>
+                <div class="word-en">Sleep</div>
+                <div class="word-es">Dormir</div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="icon">🎲</div>
+                <div class="word-en">Play</div>
+                <div class="word-es">Jugar</div>
+            </div>
+
+        </div>
+    </section>
+</div>
+</div>
+<!--Historias-->
+<div id="historias" class="section">
+    <div class="main-content">
+    <h2 class="welcome">📘 Historias Cortas</h2>
+    <p style="margin-bottom: 20px; color:#6b7280;">
+        Lee historias de facil comprensión para practicar tu inglés.
+    </p>
+
+    <div class="historias-container">
+
+        <!-- HISTORIA 1 -->
+        <div class="historia-box animate__animated animate__fadeIn" data-index="0">
+            <div class="historia-illustration">
+                <img src="https://media.istockphoto.com/id/156987668/es/vector/liebre-y-la-tortuga.jpg?s=2048x2048&w=is&k=20&c=KlHU9v-m97jenSm4d_CjqDeG4hH75NZhnefWKSpACWk=" alt="Preparándose para la escuela">
+            </div>
+            <div class="historia-title">Getting Ready for School <span class="historia-star" data-index="0"> </span></div>
+
+            <p class="historia-text">
+                Once upon a time there was a hare who spent all day bragging about how fast he could run. Tired of hearing him boast, the tortoise, challenged him to a race.
+
+“You must be kidding!” said the hare laughing. “I am so much faster than you.”
+
+“We shall see,” the tortoise replied.
+
+The next day, the animals of the forest gathered to watch the race. Everyone wanted to see if the tortoise could beat the hare.
+
+The bear started the race yelling “On you mark, get set, go!”
+
+The hare immediately raced ahead, running faster than ever. He looked back and saw the tortoise was only a few steps away from the starting line.
+
+“Foolish tortoise, ” thought the hare. “He is so slow. Why would he want to race me if he has no chance to win?”
+
+Confident that he was going to win the race, the hare decided to stop in the middle of the road to rest under a tree. The cool and pleasant shade of the tree was very relaxing, so much so that the hare fell asleep.
+
+Meanwhile, the tortoise continued walking slowly, but steady. He was determined not to give up. Soon, he found the hare sleeping peacefully.
+
+The tortoise was winning the race!
+
+When the tortoise approached the finish line, all the animals in the forest began cheering with excitement. The noise woke the hare, who could not believe his eyes: the tortoise was crossing the finish line and he had lost the race.
+
+Moral: You can be more successful by doing things slowly and steadily than by acting quickly and carelessly.
+            </p>
+
+            <p class="historia-text-es">Érase una vez una liebre que pasaba todo el día presumiendo de lo rápido que podía correr. Cansada de escuchar sus alardes, la tortuga la desafió a una carrera.
+
+—¡Debes estar bromeando! —dijo la liebre riendo—. Soy mucho más rápida que tú.
+
+—Ya lo veremos —respondió la tortuga.
+
+Al día siguiente, los animales del bosque se reunieron para ver la carrera. Todos querían saber si la tortuga podría vencer a la liebre.
+
+El oso dio inicio a la carrera gritando:
+—¡En sus marcas, listos, fuera!
+
+La liebre salió corriendo de inmediato, más rápido que nunca. Miró hacia atrás y vio que la tortuga apenas había avanzado unos pocos pasos desde la línea de salida.
+
+—Tortuga tonta —pensó la liebre—. Es tan lenta. ¿Por qué querría competir conmigo si no tiene ninguna posibilidad de ganar?
+
+Segura de que iba a ganar la carrera, la liebre decidió detenerse a mitad del camino para descansar bajo un árbol. La sombra fresca y agradable era tan relajante que la liebre se quedó dormida.
+
+Mientras tanto, la tortuga continuó caminando lentamente, pero sin detenerse. Estaba decidida a no rendirse. Pronto encontró a la liebre durmiendo plácidamente.
+
+¡La tortuga iba ganando la carrera!
+
+Cuando la tortuga se acercó a la meta, todos los animales del bosque comenzaron a animarla con entusiasmo. El ruido despertó a la liebre, que no podía creer lo que veía: la tortuga estaba cruzando la línea de meta y ella había perdido la carrera.
+
+Moraleja: Puedes tener más éxito haciendo las cosas lenta y constantemente que actuando de manera rápida y descuidada. 🐢🐇
+            </p>
+
+            <div class="historia-controls">
+                <button class="hist-prev ghost">⭠ Anterior</button>
+                <button class="hist-play">▶️ Escuchar</button>
+                <button class="hist-pause ghost">⏸️ Pause</button>
+                <button class="hist-repeat secondary">🔁 Repetir frase</button>
+                <button class="hist-next ghost">Siguiente ⭢</button>
+            </div>
+            <div class="historia-navigation">
+                <div><small>Idioma:</small>
+                    <select class="hist-lang">
+                        <option value="en-US">EN</option>
+                        <option value="es-ES">ES</option>
+                    </select>
+                </div>
+                <div><small>Velocidad:</small> <input type="range" class="hist-speed" min="0.6" max="1.2" step="0.05" value="0.95"></div>
+            </div>
+        </div>
+
+        <!-- HISTORIA 2 -->
+        <div class="historia-box animate__animated animate__fadeIn" data-index="1">
+            <div class="historia-illustration">
+                <img src="https://usborne.com/media/catalog/product/cache/9f57ca01847aefa998664c052a98881a/9/7/9781803704999_cover_image_1663373436.jpg" alt="Little Red Hen">
+            </div>
+            <div class="historia-title">The Little Red Hen <span class="historia-star" data-index="1"> </span></div>
+
+            <p class="historia-text">
+                Once upon a time there was a red hen that found a grain of wheat.
+                "Who will plant this grain?" she asked.
+                "Not me," said the dog.
+                "Not me," said the cat.
+                "Not me," said the pig.
+                "Not me," said the mouse.
+                "Then I will," said the little red hen. Cluck, cluck!
+                She planted the grain of wheat and it grew very tall.
+                "Who will cut this wheat?" asked the little red hen.
+                "Not me," said the dog.
+                "Not me," said the cat.
+                "Not me," said the pig.
+                "Not me," said the mouse.
+                "Then I will," said the little red hen. Cluck, cluck!
+                The little red hen cut the wheat.
+                "Who will take the wheat to the mill to make the flour?" asked the little red hen.
+                "Not me," said the dog.
+                "Not me," said the cat.
+                "Not me," said the pig.
+                "Not me," said the mouse.
+                "Then I will," said the little red hen. Cluck, cluck!
+                She took the wheat to the mill and later returned with the flour.
+                "Who will knead this flour?" asked the little red hen.
+                "Not me," said the dog.
+                "Not me," said the cat.
+                "Not me," said the pig.
+                "Not me," said the mouse.
+                "Then I will," said the little red hen. Cluck, cluck!
+                The hen kneaded the flour and then baked the bread.
+                "Who will eat this bread?" asked the little red hen.
+                "I will," said the dog.
+                "I will," said the cat.
+                "I will," said the pig.
+                "I will," said the mouse.
+                "No," said the little red hen. "I will eat it myself!" Cluck, cluck!
+                And she ate all the bread.
+                Moral: Do not expect any reward without doing any of the work.
+            </p>
+
+            <p class="historia-text-es">Érase una vez una gallina roja que encontró un grano de trigo.
+                "¿Quién plantará este grano?" preguntó.
+                "Yo no," dijo el perro.
+                "Yo no," dijo el gato.
+                "Yo no," dijo el cerdo.
+                "Yo no," dijo el ratón.
+                "Entonces lo haré yo," dijo la pequeña gallina roja. ¡Cloc, cloc!
+                Plantó el grano de trigo y creció muy alto.
+                "¿Quién cortará este trigo?" preguntó la pequeña gallina roja.
+                "Yo no," dijo el perro.
+                "Yo no," dijo el gato.
+                "Yo no," dijo el cerdo.
+                "Yo no," dijo el ratón.
+                "Entonces lo haré yo," dijo la pequeña gallina roja. ¡Cloc, cloc!
+                La pequeña gallina roja cortó el trigo.
+                "¿Quién llevará el trigo al molino para hacer la harina?" preguntó la pequeña gallina roja.
+                "Yo no," dijo el perro.
+                "Yo no," dijo el gato.
+                "Yo no," dijo el cerdo.
+                "Yo no," dijo el ratón.
+                "Entonces lo haré yo," dijo la pequeña gallina roja. ¡Cloc, cloc!
+                Llevó el trigo al molino y luego regresó con la harina.
+                "¿Quién amasará esta harina?" preguntó la pequeña gallina roja.
+                "Yo no," dijo el perro.
+                "Yo no," dijo el gato.
+                "Yo no," dijo el cerdo.
+                "Yo no," dijo el ratón.
+                "Entonces lo haré yo," dijo la pequeña gallina roja. ¡Cloc, cloc!
+                La gallina amasó la harina y luego horneó el pan.
+                "¿Quién comerá este pan?" preguntó la pequeña gallina roja.
+                "Yo sí," dijo el perro.
+                "Yo sí," dijo el gato.
+                "Yo sí," dijo el cerdo.
+                "Yo sí," dijo el ratón.
+                "No," dijo la pequeña gallina roja. "¡Lo comeré yo sola!" ¡Cloc, cloc!
+                Y se comió todo el pan.
+                Moral: No esperes recompensa alguna sin hacer ningún trabajo.</p>
+
+            <div class="historia-controls">
+                <button class="hist-prev ghost">⭠ Anterior</button>
+                <button class="hist-play">▶️ Escuchar</button>
+                <button class="hist-pause ghost">⏸️ Pause</button>
+                <button class="hist-repeat secondary">🔁 Repetir frase</button>
+                <button class="hist-next ghost">Siguiente ⭢</button>
+            </div>
+            <div class="historia-navigation">
+                <div><small>Idioma:</small>
+                    <select class="hist-lang">
+                        <option value="en-US">EN</option>
+                        <option value="es-ES">ES</option>
+                    </select>
+                </div>
+                <div><small>Velocidad:</small> <input type="range" class="hist-speed" min="0.6" max="1.2" step="0.05" value="0.95"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+            </div>
+    </div>
+  <!--Juegos-->
+<div id="juegos" class="section">
+    <div class="main-content">
+    <h2 class="welcome">Juegos recreativos</h2>
+    <p style="margin-bottom: 20px; color:#6b7280;">
+        ¡Juega y aprende! Encuentra los pares en el Memory Match.
+    </p>
+
+
+    <div class="game-container">
+        <h3>Memory Match - Animales</h3>
+        <div id="memory-game" class="memory-grid">
+            <!-- Tarjetas se generan aquí -->
+        </div>
+        <button id="reset-memory" class="reset-btn">Reiniciar Juego</button>
+        <p id="memory-status">Encuentra todos los pares para ganar.</p>
+    </div>
+    <div class="game-container">
+        <h3>Color Matching Quiz</h3>
+        <p>Arrastra el color correcto a cada objeto.</p>
+        <div id="color-quiz">
+            <div class="objects-container">
+                <div class="object" data-color="Red" data-emoji="🍎"></div>
+                <div class="object" data-color="Yellow" data-emoji="🍌"></div>
+                <div class="object" data-color="Blue" data-emoji="🌊"></div>
+                <div class="object" data-color="Green" data-emoji="🌱"></div>
+            </div>
+
+            <div class="colors-container">
+                <div class="color-option" data-color="Red" draggable="true">🔴 Red</div>
+                <div class="color-option" data-color="Yellow" draggable="true">🟡 Yellow</div>
+                <div class="color-option" data-color="Blue" draggable="true">🔵 Blue</div>
+                <div class="color-option" data-color="Green" draggable="true">🟢 Green</div>
+                <button id="reset-quiz" class="reset-btn reset-in-colors" style="display: block; visibility: visible;">Reiniciar Juego</button>
+            </div>
+            <p id="quiz-status">¡Completa todos para ganar!</p>
+        </div>
+    </div>
+<script>
+function flipCard(card) {
+    card.classList.toggle('flipped');
+}
+
+//animacion de flashcards
+function animateFlashcards() {
+    const cards = document.querySelectorAll('#palabras .flashcard');
+    cards.forEach(c => {
+        c.classList.add('animate__animated', 'animate__fadeIn');
+    });
+}
+
+//animacion de animales
+function animateAnimals(){
+    console.log('animateAnimals called');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+        console.log('prefers-reduced-motion is enabled — skipping animal animations');
+        return;
+    }
+    const animals=document.querySelectorAll('.animal-box');
+    animals.forEach((a,i)=>{
+        a.classList.add('animate__animated','animate__rubberBand');
+        a.style.animationDelay=(i*0.15)+'s';
+    });
+}
+
+
+function showSection(evt, id) {
+    console.log('showSection', id);
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    if (id === 'palabras') {
+        animateFlashcards();
+        animateAnimals();
+        animateVerbs();
+    }
+    
+    document.querySelectorAll('.nav-button').forEach(b => b.classList.remove('active'));
+    if (evt && evt.target) evt.target.classList.add('active');
+}
+
+function playAudio(word) {
+
+    //instancia de SpeechSynthesisUtterance
+    const utterance = new SpeechSynthesisUtterance(word);
+   
+    //configuracion de pronunciacion
+    utterance.lang = 'en-US';  
+    utterance.rate = 0.9;       
+    utterance.pitch = 1;        
+    utterance.volume = 1;      
+    
+  //reproducir audio
+    speechSynthesis.cancel();   
+    speechSynthesis.speak(utterance);
+}
+function animateTarjeta(){
+    console.log('animateTarjeta called');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+        console.log('prefers-reduced-motion is enabled — skipping tarjeta animations');
+        return;
+    }
+    const tarjeta=document.querySelectorAll('.tarjeta');
+    tarjeta.forEach((a,i)=>{
+        a.classList.add('animate__animated','animate__rubberBand');
+        a.style.animationDelay=(i*0.15)+'s';
+    });
+}
+
+//Script de las Historias
+
+let currentStoryIndex = 0;
+let storyReaders = [];
+
+function readAlong(paragraphElOrMap, opts = {rate:0.95, lang:'en-US'}){
+    // Funcion para leer en voz alta un párrafo con resaltado de oraciones
+    if (!paragraphElOrMap) return null;
+    let enEl = null, esEl = null;
+    if (paragraphElOrMap.nodeType) enEl = paragraphElOrMap;
+    else if (typeof paragraphElOrMap === 'object') {
+        enEl = paragraphElOrMap.en || null;
+        esEl = paragraphElOrMap.es || null;
+    }
+    //  Lectura en el idioma seleccionado
+    let currentLang = opts.lang || 'en-US';
+    let paragraphEl = (currentLang && currentLang.startsWith('es')) ? (esEl || enEl) : (enEl || esEl);
+    if (!paragraphEl) return null;
+
+    let parts = [];
+    let spans = [];
+    let idx = 0;
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = currentLang;
+    utter.rate = opts.rate;
+
+    function buildSpansFor(el){
+        const text = el.innerText.trim();
+        parts = text.split(/(?<=[.!?])\s+/);
+        el.innerHTML = parts.map((p,i)=>`<span class="read-sentence" data-idx="${i}">${p}</span>`).join(' ');
+        spans = el.querySelectorAll('.read-sentence');
+    }
+
+    buildSpansFor(paragraphEl);
+
+    utter.onend = () => {
+        idx++;
+        if (idx < spans.length) speakIdx(idx);
+        else {
+            // finalizado de la lectura 
+            paragraphEl.querySelectorAll('.read-sentence').forEach(sp=>sp.classList.remove('highlight'));
+            const box = paragraphEl.closest('.historia-box');
+            if (box) awardStar(Number(box.dataset.index));
+        }
+    };
+
+    function speakIdx(i){
+        paragraphEl.querySelectorAll('.read-sentence').forEach(sp=>sp.classList.remove('highlight'));
+        const sp = paragraphEl.querySelector(`.read-sentence[data-idx="${i}"]`);
+        if (!sp) return;
+        sp.classList.add('highlight');
+        utter.text = sp.innerText;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utter);
+    }
+
+    function start(){ idx=0; speakIdx(0); }
+    function pause(){ try{ speechSynthesis.pause(); }catch(e){} }
+    function resume(){ try{ speechSynthesis.resume(); }catch(e){} }
+    function stop(){ try{ speechSynthesis.cancel(); }catch(e){} paragraphEl.querySelectorAll('.read-sentence').forEach(sp=>sp.classList.remove('highlight')); }
+    function repeat(){ if (idx>0) { idx = Math.max(0, idx-1); speakIdx(idx); } else speakIdx(0); }
+
+    function setRate(r){ utter.rate = r; }
+    function setLang(l){
+        const oldEl = paragraphEl;
+        currentLang = l || 'en-US';
+        utter.lang = currentLang;
+        //cambiar el elemento de párrafo según el idioma
+        const targetEl = (currentLang && currentLang.startsWith('es')) ? (esEl || enEl) : (enEl || esEl);
+        if (!targetEl) return;
+        // evitar reconstrucción si es el mismo párrafo 
+        if (targetEl !== oldEl){
+            try{ speechSynthesis.cancel(); }catch(e){}
+            if (oldEl) oldEl.querySelectorAll('.read-sentence').forEach(sp=>sp.classList.remove('highlight'));
+            paragraphEl = targetEl;
+            buildSpansFor(paragraphEl);
+            idx = 0;
+        }
+    }
+
+    return { start, pause, resume, stop, repeat, setRate, setLang };
+}
+
+function showStory(index){
+    const boxes = document.querySelectorAll('#historias .historia-box');
+    if (!boxes || boxes.length===0) return;
+    if (index < 0) index = 0;
+    if (index >= boxes.length) index = boxes.length-1;
+    currentStoryIndex = index;
+    boxes.forEach((b,i)=>{
+        b.style.display = (i===index) ? 'block' : 'none';
+    });
+}
+
+function awardStar(index){
+    const key = 'completedStories';
+    let arr = JSON.parse(localStorage.getItem(key) || '[]');
+    if (!arr.includes(index)){
+        arr.push(index);
+        localStorage.setItem(key, JSON.stringify(arr));
+    }
+    updateStars();
+}
+
+function updateStars(){
+    const key = 'completedStories';
+    let arr = JSON.parse(localStorage.getItem(key) || '[]');
+    document.querySelectorAll('.historia-star').forEach(el=>{
+        const idx = Number(el.dataset.index);
+        el.textContent = arr.includes(idx)? '⭐' : '';
+    });
+}
+
+function initializeStories(){
+    const boxes = document.querySelectorAll('#historias .historia-box');
+    storyReaders = [];
+    boxes.forEach((box,i)=>{
+        // inicializar lector para cada historia
+        const p = box.querySelector('.historia-text');
+        const pEs = box.querySelector('.historia-text-es');
+        const speedInput = box.querySelector('.hist-speed');
+        const langSelect = box.querySelector('.hist-lang');
+        const initialLang = langSelect ? langSelect.value : 'en-US';
+        const reader = readAlong({en: p, es: pEs}, {rate: Number(speedInput ? speedInput.value : 0.95), lang: initialLang});
+        storyReaders[i] = reader;
+
+        // configurar controles
+        const play = box.querySelector('.hist-play');
+        const pause = box.querySelector('.hist-pause');
+        const repeat = box.querySelector('.hist-repeat');
+        const prev = box.querySelector('.hist-prev');
+        const next = box.querySelector('.hist-next');
+        if (play) play.addEventListener('click', ()=>{ if (reader) reader.start(); });
+        if (pause) pause.addEventListener('click', ()=>{ if (reader) reader.pause(); });
+        if (repeat) repeat.addEventListener('click', ()=>{ if (reader) reader.repeat(); });
+        if (prev) prev.addEventListener('click', ()=>{ showStory(i-1); });
+        if (next) next.addEventListener('click', ()=>{ showStory(i+1); });
+        if (speedInput) speedInput.addEventListener('input', (e)=>{ if (reader) reader.setRate(Number(e.target.value)); });
+        if (langSelect) langSelect.addEventListener('change', (e)=>{ if (reader) reader.setLang(e.target.value); });
+    });
+    updateStars();
+    showStory(currentStoryIndex);
+}
+
+// Memoria - Juego de Parejas
+let memoryCards = [];
+let flippedCards = [];
+let matchedPairs = 0;
+const totalPairs = 8; 
+
+// 16 tarjetas (8 pares)
+const memoryItems = [
+    '🐶 Dog', '🐶 Dog',
+    '🐱 Cat', '🐱 Cat',
+    '🐰 Rabbit', '🐰 Rabbit',
+    '🐮 Cow', '🐮 Cow',
+    '🐵 Monkey', '🐵 Monkey',
+    '🐟 Fish', '🐟 Fish',
+    '🐦 Bird', '🐦 Bird',
+    '🦁 Lion', '🦁 Lion'
+];
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function createMemoryGame() {
+    const grid = document.getElementById('memory-game');
+    grid.innerHTML = '';
+    memoryCards = [];
+    flippedCards = [];
+    matchedPairs = 0;
+    const shuffledItems = shuffleArray([...memoryItems]);
+    shuffledItems.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'memory-card';
+        card.dataset.index = index;
+        card.dataset.value = item;
+        card.textContent = '?';
+        card.addEventListener('click', flipMemoryCard);
+        grid.appendChild(card);
+        memoryCards.push(card);
+    });
+    updateMemoryStatus();
+}
+
+function flipMemoryCard() {
+    if (flippedCards.length >= 2 || this.classList.contains('flipped') || this.classList.contains('matched')) return;
+    
+    this.classList.add('flipped');
+    this.textContent = this.dataset.value;
+    const word = this.dataset.value.split(' ')[1]; // Get the word part
+    playAudio(word);
+    flippedCards.push(this);
+    
+    if (flippedCards.length === 2) {
+        setTimeout(checkMatch, 1000);
+    }
+}
+
+function checkMatch() {
+    const [card1, card2] = flippedCards;
+    if (card1.dataset.value === card2.dataset.value) {
+        card1.classList.add('matched');
+        card2.classList.add('matched');
+        const word = card1.dataset.value.split(' ')[1];
+        playAudio(word); // Play sound for matched pair
+        matchedPairs++;
+        if (matchedPairs === totalPairs) {
+            updateMemoryStatus('¡Ganaste! Todos los pares encontrados.');
+        } else {
+            updateMemoryStatus(`¡Pareja encontrada! ${matchedPairs}/${totalPairs} pares.`);
+        }
+    } else {
+        card1.classList.remove('flipped');
+        card1.textContent = '?';
+        card2.classList.remove('flipped');
+        card2.textContent = '?';
+        updateMemoryStatus('Inténtalo de nuevo.');
+    }
+    flippedCards = [];
+}
+
+function updateMemoryStatus(message = 'Encuentra todos los pares para ganar.') {
+    document.getElementById('memory-status').textContent = message;
+}
+
+// Color Matching Quiz
+let draggedElement = null;
+
+function initializeColorQuiz() {
+    const objects = document.querySelectorAll('.object');
+    const colors = document.querySelectorAll('.color-option');
+    
+    objects.forEach(obj => {
+        obj.classList.remove('correct', 'incorrect');
+        obj.addEventListener('dragover', allowDrop);
+        obj.addEventListener('drop', dropColor);
+    });
+    
+    colors.forEach(color => {
+        color.style.display = 'block'; // Show all color options
+        color.addEventListener('dragstart', dragStart);
+        color.addEventListener('dragend', dragEnd);
+    });
+    
+    updateQuizStatus();
+}
+
+function allowDrop(event) {
+    event.preventDefault();
+}
+
+function dragStart(event) {
+    draggedElement = event.target;
+    event.target.classList.add('dragging');
+}
+
+function dragEnd(event) {
+    event.target.classList.remove('dragging');
+    draggedElement = null;
+}
+
+function dropColor(event) {
+    event.preventDefault();
+    if (!draggedElement) return;
+    
+    const object = event.target.closest('.object');
+    const draggedColor = draggedElement.dataset.color;
+    const correctColor = object.dataset.color;
+    
+    if (draggedColor === correctColor) {
+        object.classList.add('correct');
+        playAudio(draggedColor);
+        // Hide the color option after correct match
+        draggedElement.style.display = 'none';
+    } else {
+        object.classList.add('incorrect');
+        setTimeout(() => object.classList.remove('incorrect'), 1000);
+    }
+    
+    checkQuizComplete();
+}
+
+function checkQuizComplete() {
+    const objects = document.querySelectorAll('.object');
+    const allCorrect = Array.from(objects).every(obj => obj.classList.contains('correct'));
+    if (allCorrect) {
+        updateQuizStatus('¡Felicidades! Completaste el quiz.');
+    }
+}
+
+function updateQuizStatus(message = '¡Completa todos para ganar!') {
+    document.getElementById('quiz-status').textContent = message;
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+    initializeStories();
+    createMemoryGame();
+    document.getElementById('reset-memory').addEventListener('click', createMemoryGame);
+    initializeColorQuiz();
+    document.getElementById('reset-quiz').addEventListener('click', initializeColorQuiz);
+});
+</script>
+
+</body>
+</html>
